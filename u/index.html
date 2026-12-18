@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Add me on Ploto</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add me as a friend on Ploto.">
+<meta property="og:title" content="Add me on Ploto">
+<meta property="og:description" content="See the places I've been and want to go.">
+<meta property="og:image" content="https://jaden-wei.github.io/ploto-site/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #F6F1E7; --ink: #2A2620; --muted: #8A7F6E; --moss: #4E6B45; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 26rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+  img { width: 80px; height: 80px; border-radius: 18px; }
+  h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 2.2rem; line-height: 1.2; margin: 1.25rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  .muted { color: var(--muted); }
+  .btn { display: block; margin: 0.75rem 0 0; padding: 0.9rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .primary { background: var(--moss); color: var(--paper); }
+  .secondary { border: 1px solid var(--moss); color: var(--moss); }
+  .actions { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon.png" alt="Ploto app icon">
+  <h1 id="title">Add me on Ploto</h1>
+  <p class="muted">Ploto is for logging the places you've been and want to go, and seeing your friends' spots.</p>
+  <div class="actions">
+    <a class="btn primary" id="open" href="ploto://">Open in Ploto</a>
+    <a class="btn secondary" id="get" href="../">Get Ploto</a>
+  </div>
+  <p class="muted" style="margin-top:1rem;font-size:0.9rem">Ploto is in early testing on iPhone.</p>
+</main>
+<script>
+  // Set once the TestFlight public link exists; until then "Get Ploto" goes to the homepage.
+  var GET_URL = '';
+  var handle = (new URLSearchParams(location.search).get('h') || '').toLowerCase();
+  if (/^[a-z0-9_.]{3,20}$/.test(handle)) {
+    var deep = 'ploto://u/' + handle;
+    document.getElementById('title').textContent = 'Add @' + handle + ' on Ploto';
+    document.title = 'Add @' + handle + ' on Ploto';
+    // No auto-redirect: Safari shows an error alert when the app isn't installed.
+    document.getElementById('open').href = deep;
+  }
+  if (GET_URL) document.getElementById('get').href = GET_URL;
+</script>
+</body>
+</html>
